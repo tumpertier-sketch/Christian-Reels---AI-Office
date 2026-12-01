@@ -1,168 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S.T.A.N.D. AI Office</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-    body { background: #090d16; color: #f1f5f9; padding-bottom: 50px; }
-    header { background: #111827; border-bottom: 1px solid #1e293b; padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    h1 { color: #fbbf24; font-size: 20px; }
-    .sub { color: #94a3b8; font-size: 12px; }
-    input { background: #090d16; border: 1px solid #334155; color: #fff; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
-    button { background: #f59e0b; color: #090d16; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    button:disabled { opacity: 0.5; }
-    .btn-dark { background: #1e293b; color: #fbbf24; border: 1px solid #334155; }
-    .container { max-width: 1050px; margin: 20px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 18px; }
-    .card { background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 18px; }
-    .title { font-size: 12px; text-transform: uppercase; color: #94a3b8; margin-bottom: 10px; font-weight: 700; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .row input { flex: 1; min-width: 200px; }
-    .grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-    .desk { background: #0f172a; border: 1px solid #1e293b; border-radius: 10px; padding: 14px; }
-    .desk.active { border-color: #fbbf24; }
-    .top { display: flex; justify-content: space-between; margin-bottom: 8px; }
-    .ltr { width: 26px; height: 26px; background: rgba(245,158,11,0.15); color: #fbbf24; font-weight: 800; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
-    .bdg { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: #1e293b; color: #94a3b8; }
-    .bdg.working { background: rgba(245,158,11,0.25); color: #fcd34d; }
-    .bdg.done { background: rgba(16,185,129,0.2); color: #34d399; }
-    .name { font-size: 15px; font-weight: 700; color: #fff; }
-    .role { font-size: 12px; color: #fbbf24; margin-bottom: 6px; }
-    .task { font-size: 12px; color: #94a3b8; }
-    .reel { background: #090d16; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; margin-top: 12px; }
-    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
-    .box { background: #111827; border: 1px solid #1e293b; padding: 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; white-space: pre-line; color: #cbd5e1; }
-    .box h4 { color: #fbbf24; margin-bottom: 6px; }
-    .msg { font-size: 13px; margin-top: 10px; font-weight: 600; color: #fbbf24; }
-  </style>
-</head>
-<body>
-  <header>
-    <div>
-      <h1>S.T.A.N.D. AI OFFICE</h1>
-      <div class="sub">Samuel • Tertius • Apollos • Noah • David</div>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <input id="keyInput" type="password" placeholder="Paste AIza... API Key" />
-      <button id="saveBtn" class="btn-dark" onclick="doSaveKey()">Save Key</button>
-      <span id="keyStatus" class="sub">No Key</span>
-    </div>
-  </header>
-
-  <div class="container">
-    <div class="card">
-      <div class="title">Assign Bible Theme to S.T.A.N.D.</div>
-      <div class="row">
-        <input id="themeInput" type="text" placeholder="e.g., Encouragement in deep anxiety, Finding hope in Jesus..." />
-        <button id="runBtn" onclick="doRunBots()">Run 5 AI Bots</button>
-      </div>
-      <div id="statusMsg" class="msg"></div>
-    </div>
-
-    <div class="card">
-      <div class="title">Live Office Floor</div>
-      <div class="grid5">
-        <div id="d-S" class="desk"><div class="top"><span class="ltr">S</span><span id="s-S" class="bdg">Standby</span></div><div class="name">Samuel</div><div class="role">Scripture Scout</div><div id="t-S" class="task">Finds exact Bible verse.</div></div>
-        <div id="d-T" class="desk"><div class="top"><span class="ltr">T</span><span id="s-T" class="bdg">Standby</span></div><div class="name">Tertius</div><div class="role">Pastoral Teller</div><div id="t-T" class="task">Writes 40s Reel script.</div></div>
-        <div id="d-A" class="desk"><div class="top"><span class="ltr">A</span><span id="s-A" class="bdg">Standby</span></div><div class="name">Apollos</div><div class="role">Scripture Auditor</div><div id="t-A" class="task">Verifies Bible accuracy.</div></div>
-        <div id="d-N" class="desk"><div class="top"><span class="ltr">N</span><span id="s-N" class="bdg">Standby</span></div><div class="name">Noah</div><div class="role">Visual Navigator</div><div id="t-N" class="task">Creates 9:16 scene prompts.</div></div>
-        <div id="d-D" class="desk"><div class="top"><span class="ltr">D</span><span id="s-D" class="bdg">Standby</span></div><div class="name">David</div><div class="role">Distributor</div><div id="t-D" class="task">Writes prayer caption.</div></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="title">Generated Reel Packages</div>
-      <div id="outList"><div class="sub">Paste your AIza... key above, click Save Key, then click Run 5 AI Bots.</div></div>
-    </div>
-  </div>
-
+<html>
+<body style="background:#111;color:#fff;font-family:sans-serif;padding:20px;">
+  <h2 style="color:#fbbf24;">S.T.A.N.D. Diagnostic Test</h2>
+  <input id="k" placeholder="Paste AIza... Key" style="padding:10px;width:100%;margin:10px 0;" />
+  <button onclick="testNow()" style="padding:12px 20px;background:#f59e0b;font-weight:bold;width:100%;">TEST CONNECTION NOW</button>
+  <pre id="log" style="background:#000;padding:12px;margin-top:15px;white-space:pre-wrap;color:#34d399;border:1px solid #333;">Ready. Tap button above.</pre>
   <script>
-    var savedKey = localStorage.getItem('stand_key');
-    if (savedKey) {
-      document.getElementById('keyInput').value = savedKey;
-      document.getElementById('keyStatus').textContent = '✓ Saved';
-      document.getElementById('keyStatus').style.color = '#34d399';
-    }
-
-    function doSaveKey() {
-      var val = document.getElementById('keyInput').value.trim();
-      var msg = document.getElementById('statusMsg');
-      if (!val) {
-        msg.style.color = '#f87171';
-        msg.textContent = 'Please paste your AIza... key inside the box first.';
-        return;
-      }
-      localStorage.setItem('stand_key', val);
-      document.getElementById('keyStatus').textContent = '✓ Saved';
-      document.getElementById('keyStatus').style.color = '#34d399';
-      msg.style.color = '#34d399';
-      msg.textContent = 'API Key saved! Now click Run 5 AI Bots.';
-    }
-
-    function setBot(id, st, tk, cls) {
-      document.getElementById('s-' + id).textContent = st;
-      document.getElementById('s-' + id).className = 'bdg ' + cls;
-      document.getElementById('t-' + id).textContent = tk;
-      document.getElementById('d-' + id).className = cls === 'working' ? 'desk active' : 'desk';
-    }
-
-    function extractText(data) {
-      var c = data && data.candidates ? data.candidates.shift() : null;
-      var p = c && c.content && c.content.parts ? c.content.parts.shift() : null;
-      return p && p.text ? p.text : 'No response text.';
-    }
-
-    async function askGemini(key, prompt) {
-      var url = 'https://googleapis.com' + encodeURIComponent(key);
-      var res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      });
-      var data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error ? data.error.message : 'API Error ' + res.status);
-      }
-      return extractText(data);
-    }
-
-    async function doRunBots() {
-      var msg = document.getElementById('statusMsg');
-      var key = document.getElementById('keyInput').value.trim() || localStorage.getItem('stand_key');
-      var theme = document.getElementById('themeInput').value.trim() || 'Peace in times of trouble';
-
-      if (!key) {
-        msg.style.color = '#f87171';
-        msg.textContent = 'Step 1: Paste your AIza... API key at the top right first!';
-        return;
-      }
-
-      var btn = document.getElementById('runBtn');
-      btn.disabled = true;
-      btn.textContent = 'Bots Working...';
-      msg.style.color = '#fbbf24';
-      msg.textContent = 'Starting S.T.A.N.D. team...';
-
+    async function testNow() {
+      var log = document.getElementById('log');
+      var k = document.getElementById('k').value.trim();
+      log.style.color = '#fbbf24';
+      log.textContent = '1. Button clicked! Key length: ' + k.length + '\n2. Calling Google Gemini API...';
+      if (!k) { log.style.color = '#f87171'; log.textContent += '\nERROR: Key box is empty!'; return; }
       try {
-        setBot('S', 'Working...', 'Searching Bible for: ' + theme, 'working');
-        var samuel = await askGemini(key, 'You are SAMUEL (Scripture Scout). For the theme "' + theme + '", pick 1 exact ESV Bible passage and a 1-sentence hook for someone hurting.');
-        setBot('S', 'Done', 'Verse selected.', 'done');
-
-        setBot('T', 'Writing...', 'Drafting 40s spoken script...', 'working');
-        var tertius = await askGemini(key, 'You are TERTIUS (Pastoral Teller). Write ONLY a 35-45 second spoken voiceover script based on: ' + samuel + '. Comfort the viewer, quote the Bible accurately, point to Jesus, and end with a 1-sentence prayer.');
-        setBot('T', 'Done', 'Script drafted.', 'done');
-
-        setBot('A', 'Auditing...', 'Verifying Bible accuracy...', 'working');
-        var apollos = await askGemini(key, 'You are APOLLOS (Scripture Auditor). Verify every Bible quote in this script matches ESV accurately. Output ONLY the final approved spoken script:\n\n' + tertius);
-        setBot('A', 'Verified', '100% verified.', 'done');
-
-        setBot('N', 'Designing...', 'Creating 9:16 visual beats...', 'working');
-        var noah = await askGemini(key, 'You are NOAH (Visual Navigator). Break this script into 4 peaceful 9:16 visual beats (golden hour light, open Bible, calm water, sky) with 4-word on-screen text:\n\n' + apollos);
-        setBot('N', 'Done', '4 scenes ready.', 'done');
-
-        setBot('D', 'Packaging...', 'Writing prayer caption...', 'working');
-        var david = await askGemini(key, 'You are DAVID (Distributor). Write a 3-line warm caption with the Bible reference, a pinned comment inviting prayer requests, and 4 hashtags for:\n\n' + apollos);
-        setBot('D', 'Ready', 'Package complete!', 'done');
-
-        var out = document.getElementById('outList');
+        var r = await fetch('https://googleapis.com' + encodeURIComponent(k), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'Say: S.T.A.N.D. Bots Online!' }] }] })
+        });
+        var t = await r.text();
+        log.style.color = r.ok ? '#34d399' : '#f87171';
+        log.textContent += '\n3. HTTP Status: ' + r.status + '\n4. Reply:\n' + t;
+      } catch (e) {
+        log.style.color = '#f87171';
+        log.textContent += '\nNETWORK ERROR: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
